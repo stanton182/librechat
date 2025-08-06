@@ -10,9 +10,18 @@ module.exports = {
   ],
   moduleNameMapper: {
     '~/(.*)': '<rootDir>/$1',
+    '^@librechat/data-provider$': '<rootDir>/../packages/data-provider/src',
+    '^@librechat/data-schemas$': '<rootDir>/../packages/data-schemas/src',
+    '^@librechat/api$': '<rootDir>/../packages/api/src',
     '~/data/auth.json': '<rootDir>/__mocks__/auth.mock.json',
     '^openid-client/passport$': '<rootDir>/test/__mocks__/openid-client-passport.js', // Mock for the passport strategy part
     '^openid-client$': '<rootDir>/test/__mocks__/openid-client.js',
   },
-  transformIgnorePatterns: ['/node_modules/(?!(openid-client|oauth4webapi|jose)/).*/'],
+  transform: {
+    '^.+\\.(ts|tsx)$': 'ts-jest',
+  },
+  transformIgnorePatterns: [
+    '/node_modules/(?!(openid-client|oauth4webapi|jose|@librechat*)/).*/',
+    '\\.pnp\\.[^\\/]+$',
+  ],
 };

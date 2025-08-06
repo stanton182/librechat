@@ -4,7 +4,7 @@ export * from './bedrock';
 export * from './config';
 export * from './file-config';
 /* artifacts  */
-export * from './artifacts';
+export * from './ui';
 /* schema helpers  */
 export * from './parsers';
 export * from './ocr';
